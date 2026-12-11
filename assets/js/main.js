@@ -3,7 +3,12 @@ const API_BASE="";
 document.getElementById("yr").textContent=new Date().getFullYear();
 const b=document.querySelector(".burger"),n=document.getElementById("nav");
 b.addEventListener("click",()=>{const o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});
-const top=document.querySelector(".top");const sc=()=>top.classList.toggle("sc",scrollY>8);sc();addEventListener("scroll",sc,{passive:true});
+const siteHeader=document.querySelector(".top");const sc=()=>siteHeader.classList.toggle("sc",scrollY>8);sc();addEventListener("scroll",sc,{passive:true});
+const slides=[...document.querySelectorAll(".hero-slide")];
+if(slides.length>1&&!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){
+ let active=0;
+ setInterval(()=>{slides[active].classList.remove("is-active");active=(active+1)%slides.length;slides[active].classList.add("is-active")},5500);
+}
 document.querySelectorAll("form.form").forEach(f=>f.addEventListener("submit",async e=>{
  e.preventDefault();const m=f.querySelector(".msg");m.className="msg";
  if(!f.checkValidity()){f.reportValidity();m.textContent="Please complete the highlighted fields.";m.classList.add("err");return}
